@@ -1,0 +1,63 @@
+{
+  "name": "n8n-nodes-deepchart",
+  "version": "0.1.0",
+  "description": "Official n8n community node for DeepChart by CVIL — extract calibrated numeric series, CSV, and Markdown tables from chart images and PDFs ($0.003/chart, keyless 20/day).",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "deepchart",
+    "cvil",
+    "chart-extraction",
+    "plot-digitizer",
+    "pdf",
+    "ocr",
+    "ai-agent"
+  ],
+  "license": "MIT",
+  "homepage": "https://cvil.ai/deepchart",
+  "author": {
+    "name": "Cambridge Visual Intelligence Labs (CVIL)",
+    "email": "developers@cvil.ai",
+    "url": "https://cvil.ai"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cvil-ai/n8n-nodes-deepchart.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cvil-ai/n8n-nodes-deepchart/issues"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "n8n-node build",
+    "lint": "n8n-node lint",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/DeepChartApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/DeepChart/DeepChart.node.js"
+    ]
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "^1.6.4",
+    "@types/node": "^22.0.0",
+    "eslint": "^9.29.0",
+    "n8n-workflow": "^3.6.2",
+    "typescript": "^5.8.0"
+  },
+  "engines": {
+    "node": ">=20.15.0"
+  }
+}

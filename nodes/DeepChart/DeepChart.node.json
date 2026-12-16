@@ -1,0 +1,21 @@
+{
+  "node": "n8n-nodes-deepchart.deepChart",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": ["Data & Storage", "AI"],
+  "subcategories": {
+    "AI": ["Tools", "Root Nodes"]
+  },
+  "resources": {
+    "credentialDocumentation": [
+      {
+        "url": "https://cvil.ai/auth.md"
+      }
+    ],
+    "primaryDocumentation": [
+      {
+        "url": "https://cvil.ai/deepchart"
+      }
+    ]
+  }
+}
