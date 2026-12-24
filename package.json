@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-deepchart",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Official n8n community node for DeepChart by CVIL — extract calibrated numeric series, CSV, and Markdown tables from chart images and PDFs ($0.003/chart, keyless 20/day).",
   "keywords": [
     "n8n-community-node-package",
@@ -17,7 +17,7 @@
   "homepage": "https://cvil.ai/deepchart",
   "author": {
     "name": "Cambridge Visual Intelligence Labs (CVIL)",
-    "email": "developers@cvil.ai",
+    "email": "hello@cvil.ai",
     "url": "https://cvil.ai"
   },
   "repository": {

@@ -3,7 +3,7 @@
 Official **n8n Community Node** (and **AI Agent Tool**) for **DeepChart by CVIL** (`cvil.ai`) — extract calibrated numeric `(x, y)` series, CSV, and Markdown tables from chart images (`PNG`, `JPEG`, `WebP`) and multi-panel PDF reports directly inside n8n workflows.
 
 - **Keyless out of the box:** leave credentials empty to extract up to **20 charts/day per IP** immediately
-- **Free developer tier:** **1,000 charts/month** (no credit card) via `POST https://api.cvil.ai/v1/auth/register` ([`auth.md`](https://cvil.ai/auth.md))
+- **Free developer tier:** **100 charts/month** (valid email required, no credit card) via `POST https://api.cvil.ai/v1/auth/register` ([`auth.md`](https://cvil.ai/auth.md))
 - **Pay-As-You-Go:** **`$0.003` per extracted chart** (`$0` on failed extractions, non-chart images, or text-only PDF pages)
 - **AI Agent ready (`usableAsTool: true`):** attach DeepChart directly as a tool to any n8n AI Agent node
 - **Zero runtime dependencies:** built for n8n Cloud verification compliance
@@ -31,18 +31,18 @@ npm install n8n-nodes-deepchart
 | **Account** | **Get Quota** | Check remaining keyless or API-key quota via `GET /v1/usage`. |
 
 ### Output Modes for Real Workflows
-- **Chart Summary / One Item per Chart:** full calibrated JSON, `records` array, `csv`, `markdown`, and pixel-stroke audit metadata.
+- **Chart Summary / One Item per Chart:** full calibrated JSON, `records` array, `csv`, `markdown`, and axis calibration audit metadata.
 - **Table Rows (`1 item per row`):** flattens extracted chart tables into individual n8n items so you can connect DeepChart straight to **Google Sheets**, **Airtable**, **Postgres**, **Excel**, or **Slack**.
 - **Attach CSV Binary:** optionally attach a downloadable `.csv` binary file on each output item for **Google Drive**, **S3**, or **Email** nodes.
 
 ## Credentials (Optional)
 
-DeepChart works **without credentials** (keyless 20 charts/day per IP). To unlock **1,000 free charts/month** (no credit card):
+DeepChart works **without credentials** (keyless 20 charts/day per IP). To unlock **100 free charts/month** (valid email required, no credit card):
 
 ```bash
 curl -sS -X POST https://api.cvil.ai/v1/auth/register \
   -H "Content-Type: application/json" \
-  -d '{"label":"n8n-workflow"}'
+  -d '{"email":"you@company.com","label":"n8n-workflow"}'
 ```
 
 Paste the returned `dc_live_...` API key into the **DeepChart API** credential in n8n and click **Test**.

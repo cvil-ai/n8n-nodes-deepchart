@@ -313,7 +313,7 @@ export class DeepChart implements INodeType {
 						type: 'boolean',
 						default: true,
 						description:
-							'Whether to include axis calibration and native pixel-stroke provenance metadata',
+							'Whether to include axis calibration metadata and extraction warnings',
 					},
 					{
 						displayName: 'Include HTML Tables (PDF Only)',

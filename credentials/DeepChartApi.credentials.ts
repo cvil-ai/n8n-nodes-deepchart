@@ -26,7 +26,7 @@ export class DeepChartApi implements ICredentialType {
 			typeOptions: { password: true },
 			default: '',
 			description:
-				'DeepChart API key (dc_live_...). Leave blank to use keyless mode (20 charts/day per IP). Get a free 1,000 charts/month key with no credit card at https://cvil.ai/auth.md.',
+				'DeepChart API key (dc_live_...). Leave blank to use keyless mode (20 charts/day per IP). Get a free 100 charts/month key (valid email required, no credit card) at https://cvil.ai/auth.md.',
 		},
 		{
 			displayName: 'Base URL',
