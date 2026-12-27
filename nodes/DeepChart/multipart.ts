@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto';
 import type { IDataObject } from 'n8n-workflow';
 
 export interface MultipartFilePart {
@@ -20,7 +21,7 @@ export function buildMultipartFormData(
 	fields: Record<string, string>,
 	file: MultipartFilePart,
 ): MultipartPayload {
-	const boundary = `----DeepChartN8nBoundary${Date.now().toString(16)}${Math.random().toString(16).slice(2)}`;
+	const boundary = `----DeepChartN8nBoundary${randomBytes(12).toString('hex')}`;
 	const chunks: Buffer[] = [];
 
 	for (const [name, value] of Object.entries(fields)) {
@@ -57,6 +58,8 @@ export interface DeepChartTableData {
 	rows?: Array<Array<number | string | null>>;
 }
 
+const FORBIDDEN_RECORD_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
 export function tableToRecords(table?: DeepChartTableData): IDataObject[] {
 	if (!table || !Array.isArray(table.columns) || !Array.isArray(table.rows)) {
 		return [];
@@ -65,7 +68,9 @@ export function tableToRecords(table?: DeepChartTableData): IDataObject[] {
 	return table.rows.map((row) => {
 		const rec: IDataObject = {};
 		for (let idx = 0; idx < cols.length; idx++) {
-			rec[cols[idx]] = idx < row.length ? row[idx] : null;
+			const key = cols[idx];
+			if (FORBIDDEN_RECORD_KEYS.has(key)) continue;
+			rec[key] = idx < row.length ? row[idx] : null;
 		}
 		return rec;
 	});

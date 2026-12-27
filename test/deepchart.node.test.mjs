@@ -3,6 +3,7 @@ import test from 'node:test';
 
 import { DeepChart } from '../dist/nodes/DeepChart/DeepChart.node.js';
 import { DeepChartApi } from '../dist/credentials/DeepChartApi.credentials.js';
+import { buildMultipartFormData, tableToRecords } from '../dist/nodes/DeepChart/multipart.js';
 
 const SAMPLE_IMAGE_RESPONSE = {
 	id: 'dc_img_n8n',
@@ -239,4 +240,20 @@ test('account getQuota calls /v1/usage', async () => {
 	assert.equal(out.length, 1);
 	assert.equal(out[0].json.remaining, 18);
 	assert.equal(requests[0].url, 'https://api.cvil.ai/v1/usage');
+});
+
+test('tableToRecords skips prototype-pollution keys and multipart boundary uses CSPRNG hex', () => {
+	const recs = tableToRecords({
+		columns: ['Year', '__proto__', 'constructor', 'prototype', 'ARR'],
+		rows: [[2025, { polluted: true }, 'bad', 'bad', 99]],
+	});
+	assert.deepEqual(recs, [{ Year: 2025, ARR: 99 }]);
+	assert.equal(({}).polluted, undefined);
+	assert.equal(Object.prototype.hasOwnProperty.call(recs[0], '__proto__'), false);
+
+	const payload = buildMultipartFormData(
+		{ formats: 'json' },
+		{ fieldName: 'file', fileName: 'chart.png', contentType: 'image/png', data: Buffer.from([0x89, 0x50]) },
+	);
+	assert.match(payload.contentType, /^multipart\/form-data; boundary=----DeepChartN8nBoundary[0-9a-f]{24}$/);
 });
